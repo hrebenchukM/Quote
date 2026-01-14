@@ -7,7 +7,7 @@ RUN npm install
 
 COPY server.js ./
 
-ENV PORT=3001
-EXPOSE 3001
+ENV PORT=3000
+EXPOSE 3000
 
 CMD ["node", "server.js"]

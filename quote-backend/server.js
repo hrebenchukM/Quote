@@ -7,19 +7,22 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const PORT = process.env.PORT || 3001;
+const PORT = 3000;
 
-const quotes = [
-  { text: "Simplicity is the soul of efficiency.", author: "Austin Freeman" },
-  { text: "Make it work, make it right, make it fast.", author: "Kent Beck" },
-  { text: "Programs must be written for people to read.", author: "Harold Abelson" },
-  { text: "Premature optimization is the root of all evil.", author: "Donald Knuth" },
-  { text: "Good code is its own best documentation.", author: "Steve McConnell" }
+const answers = [
+  "Так",
+  "Ні",
+  "Безперечно",
+  "Запитай пізніше",
+  "Ймовірно",
+  "Сумнівно",
+  "Можливо",
+  "Не зараз"
 ];
 
-function getRandomQuote() {
-  const idx = Math.floor(Math.random() * quotes.length);
-  return quotes[idx];
+function getRandomAnswer() {
+  const idx = Math.floor(Math.random() * answers.length);
+  return answers[idx];
 }
 
 // Simple health endpoint (useful later in Docker Compose)
@@ -28,11 +31,12 @@ app.get("/health", (req, res) => {
 });
 
 // Main endpoint for the frontend
-app.get("/api/quote", (req, res) => {
-  const quote = getRandomQuote();
-  res.status(200).json(quote);
+app.get("/api/predict", (req, res) => {
+  const answer = getRandomAnswer();
+  res.status(200).json({ answer });
 });
 
+
 app.listen(PORT, () => {
-  console.log(`Quote server running on http://localhost:${PORT}`);
+  console.log(`Magic server running on http://localhost:${PORT}`);
 });

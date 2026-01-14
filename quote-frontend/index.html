@@ -1,24 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="uk">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Quote App</title>
+    <title>Magic 8 Ball</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main class="card">
-      <h1 class="title">Quote App</h1>
+    <h1 class="page-title">🎱 Magic 8 Ball</h1>
 
-      <button id="btn" class="btn" type="button">Get Quote</button>
-
-      <p id="status" class="status" aria-live="polite"></p>
-
-      <div class="quote-box">
-        <p id="quote" class="quote">Click the button to get a quote.</p>
-        <p id="author" class="author"></p>
+    <div class="ball">
+      <div class="window">
+        <p id="quote" class="answer">Запитай мене…</p>
       </div>
-    </main>
+    </div>
+
+    <p id="status" class="status"></p>
+
+    <button id="btn" class="btn">Запитати кулю</button>
 
     <script src="./app.js"></script>
   </body>

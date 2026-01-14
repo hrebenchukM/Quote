@@ -1,20 +1,18 @@
 const btn = document.getElementById("btn");
 const statusEl = document.getElementById("status");
 const quoteEl = document.getElementById("quote");
-const authorEl = document.getElementById("author");
 
 // For Docker Compose later, the frontend container will call the backend container by service name.
 // But for now (running locally), we'll default to localhost.
 // We'll keep it configurable via query param or global constant.
-const API_BASE_URL = "http://localhost:3001";
+const API_BASE_URL = "http://localhost:3000";
 
-async function getQuote() {
+async function getAnswer() {
   btn.disabled = true;
   statusEl.textContent = "Loading...";
-  authorEl.textContent = "";
 
   try {
-    const res = await fetch(`${API_BASE_URL}/api/quote`, {
+    const res = await fetch(`${API_BASE_URL}/api/predict`, {
       method: "GET",
       headers: { "Accept": "application/json" },
     });
@@ -25,16 +23,14 @@ async function getQuote() {
 
     const data = await res.json();
 
-    // Expecting: { text: string, author?: string }
-    quoteEl.textContent = data.text ?? "No quote received.";
-    authorEl.textContent = data.author ? `— ${data.author}` : "";
+    quoteEl.textContent = data.answer ?? "No answer received.";
     statusEl.textContent = "";
   } catch (err) {
     statusEl.textContent = `Error: ${err.message}`;
-    quoteEl.textContent = "Could not load quote.";
+    quoteEl.textContent = "Could not load answer.";
   } finally {
     btn.disabled = false;
   }
 }
 
-btn.addEventListener("click", getQuote);
+btn.addEventListener("click", getAnswer);
